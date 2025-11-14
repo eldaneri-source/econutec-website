@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>EcoNutec – Waste to Value</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #050816;
+      color: #f5f5f5;
+      overflow: hidden;
+    }
+
+    .slideshow-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 60px 10vw 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+
+    .slide-title-small {
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #86efac;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      margin-bottom: 0.4em;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin-bottom: 0.3em;
+    }
+
+    h3 {
+      font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+    }
+
+    p {
+      font-size: clamp(1rem, 1.4vw, 1.1rem);
+      line-height: 1.55;
+      max-width: 52rem;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      opacity: 0.85;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    ul {
+      list-style: disc;
+      padding-left: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: clamp(1rem, 1.4vw, 1.05rem);
+    }
+
+    li strong {
+      color: #bef264;
+      font-weight: 600;
+    }
+
+    .tagline {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: #e5e7eb;
+    }
+
+    .footer-note {
+      font-size: 0.9rem;
+      opacity: 0.75;
+      margin-top: 12px;
+    }
+
+    .accent-box {
+      border-left: 3px solid #22c55e;
+      padding-left: 14px;
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      font-size: 1.5rem;
+      z-index: 20;
+    }
+
+    .nav-arrow:hover {
+      background: rgba(15, 23, 42, 1);
+    }
+
+    .nav-arrow.left {
+      left: 18px;
+    }
+
+    .nav-arrow.right {
+      right: 18px;
+    }
+
+    .dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 15;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.6);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 20px;
+      background: #22c55e;
+    }
+
+    .logo-mark {
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      color: #a5b4fc;
+    }
+
+    .slide-footer {
+      margin-top: 24px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .contacts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+      font-size: 0.95rem;
+    }
+
+    .contact-card strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 900px) {
+      .slide {
+        padding: 32px 18px 60px;
+      }
+      .two-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav-arrow {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        overflow: auto;
+      }
+      .slideshow-container {
+        height: auto;
+      }
+      .slide {
+        position: relative;
+        height: auto;
+        min-height: 100vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="slideshow-container">
+    <!-- Slide 1 -->
+    <section class="slide active">
+      <div class="slide-title-small logo-mark">ECONUTEC · WASTE TO VALUE</div>
+      <h1>Waste to Value · Residuos en Valor</h1>
+      <p class="subtitle">
+        Una nueva tecnología termomecánica para transformar residuos sólidos urbanos en valor local,
+        sin vertederos, sin incineración y sin contaminación.
+      </p>
+      <div class="badge-row">
+        <span class="badge">Sin vertederos</span>
+        <span class="badge">Menor consumo</span>
+        <span class="badge">Mayor recuperación</span>
+        <span class="badge">Menor OPEX</span>
+        <span class="badge">≈ 68 000 créditos de carbono/año</span>
+      </div>
+      <div class="slide-footer">
+        Presented by <strong>Esteban Daneri</strong>, CEO, EcoNutec LLC<br/>
+        &amp; <strong>Ximena Daneri</strong>, CCO, EcoNutec LLC
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div class="slide-title-small">Contexto</div>
+      <h2>Por qué estamos aquí</h2>
+      <div class="two-columns">
+        <div>
+          <ul>
+            <li>Ofrecer una solución sustentable y escalable de <strong>100 a 300 t/d</strong>.</li>
+            <li>Abordar problemas urgentes: incendios de vertederos, lixiviados y contaminación.</li>
+            <li>Alinearse con la visión de “Global Green” y la urgencia global de gestionar
+                los residuos de manera responsable.</li>
+            <li>Convertir los residuos sólidos de un pasivo en un <strong>activo local</strong>.</li>
+          </ul>
+        </div>
+        <div class="accent-box">
+          <h3>Ajuste estratégico con la visión verde en su ciudad</h3>
+          <p>
+            Nuestro objetivo para el vertedero es transformarlo en un centro de reciclaje
+            o en un parque natural sostenible. <br/><strong>No más vertedero.</strong>
+          </p>
+          <p class="footer-note">
+            Medidas para la gestión ambiental: integrar las 3R, complementar rellenos con monitoreo,
+            fortalecer el control de incendios y lixiviados, e integrar modelos multimodulares (clasificación, W2E, etc.).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div class="slide-title-small">Desafíos</div>
+      <h2>Desafíos locales de los residuos</h2>
+      <div class="two-columns">
+        <div>
+          <p>
+            Comprendiendo la situación actual:
+          </p>
+          <ul>
+            <li>
+              <strong>9 millones de personas</strong> mueren por causas relacionadas con la contaminación.
+              La contaminación mata a más personas que la guerra, el hambre, la malaria y el SIDA.
+            </li>
+            <li>
+              Los problemas ambientales causan hasta el <strong>36% de las muertes</strong> en niños de 0 a 14 años.
+            </li>
+            <li>
+              Según la OMS, mejores políticas ambientales podrían evitar la muerte de <strong>un millón</strong>
+              de niños y adultos cada año.
+            </li>
+            <li>
+              Vertederos con emanaciones, incendios crónicos, lixiviados y vectores implican riesgos
+              para la salud pública, rebusque humano, criminalidad y presión internacional por resultados visibles.
+            </li>
+          </ul>
+        </div>
+        <div class="accent-box">
+          <h3>Transformar el pasivo en oportunidad</h3>
+          <p>
+            A través de un modelo circular y modular, los vertederos dejan de ser un “final de tubería”
+            para convertirse en <strong>centros de recuperación de recursos</strong>.
+          </p>
+          <p class="footer-note">
+            EcoNutec propone un camino concreto hacia la reducción de vertidos, la eliminación de focos de incendio
+            y la creación de empleo local ligado a la economía circular.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div class="slide-title-small">Solución EcoNutec</div>
+      <h2>Sistema modular de 100, 200 y 300 t/d</h2>
+      <div class="two-columns">
+        <div>
+          <ul>
+            <li>Procesa <strong>residuos mezclados</strong> sin separación previa.</li>
+            <li>Sin incineración, sin autoclave, sin vapor externo.</li>
+            <li>
+              Convierte los residuos en un material <strong>inodoro, inerte y reutilizable</strong>
+              en aplicaciones de economía circular.
+            </li>
+            <li>Reducción de volumen ≈ <strong>95%</strong> y de peso ≈ <strong>50%</strong>.</li>
+            <li>Entrega estándar del módulo en aproximadamente <strong>120 días</strong>.</li>
+          </ul>
+        </div>
+        <div class="accent-box">
+          <h3>Tratamiento termomecánico innovador</h3>
+          <p>
+            La solución EcoNutec aplica fricción controlada y temperatura moderada (120–160 °C)
+            para estabilizar y pasteurizar los residuos, sin generar cenizas ni emisiones
+            contaminantes directas.
+          </p>
+          <p class="footer-note">
+            Resultado: materia prima local para suelos y materiales de construcción,
+            con un proceso modular, reubicable y escalable.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div class="slide-title-small">Proceso</div>
+      <h2>El proceso EcoNutec</h2>
+      <div class="two-columns">
+        <div>
+          <ol style="padding-left:1.3rem; display:flex; flex-direction:column; gap:0.45rem; font-size:clamp(1rem,1.4vw,1.05rem);">
+            <li><strong>Recepción de RSU</strong> · Llegada de residuos sólidos urbanos mezclados.</li>
+            <li><strong>Carga en tolva</strong> · Flujo continuo hacia la línea de tratamiento.</li>
+            <li>
+              <strong>Cinta transportadora</strong> · Clasificación primaria y recuperación
+              de materiales reciclables.
+            </li>
+            <li>
+              <strong>Apertura de bolsas</strong> · Un tambor abre bolsas y optimiza la clasificación secundaria.
+            </li>
+            <li>
+              <strong>Separación de reciclables</strong> · Un imán rotativo extrae materiales ferrosos
+              y otro equipos separan metales no ferrosos.
+            </li>
+            <li>
+              <strong>Molido</strong> · La trituradora descompone los residuos residuales
+              a partículas de ≈ 3 mm.
+            </li>
+            <li>
+              <strong>Núcleo termo-mecánico</strong> · Proceso físico-mecánico hasta 160 °C,
+              sin aditivos ni incineración.
+            </li>
+            <li>
+              <strong>Automatización</strong> · Sistema automatizado con tiempos de proceso de
+              minutos, controlando temperatura y homogeneidad.
+            </li>
+          </ol>
+        </div>
+        <div class="accent-box">
+          <h3>Control y estabilidad del proceso</h3>
+          <p>
+            La temperatura se regula automáticamente, manteniéndose uniforme en el núcleo del material.
+            Esto asegura una pasteurización efectiva con consumo energético optimizado.
+          </p>
+          <p class="footer-note">
+            El sistema de control registra parámetros clave para trazabilidad, eficiencia y cumplimiento
+            normativo ambiental y sanitario.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <div class="slide-title-small">Resultados</div>
+      <h2>De residuos a riqueza: productos finales</h2>
+      <div class="two-columns">
+        <div>
+          <ul>
+            <li>
+              <strong>Masa fibrosa, pasteurizada y sin olor</strong>, con bacterias reducidas a
+              rangos mesófilos y termófilos controlados.
+            </li>
+            <li>
+              <strong>Enriquecimiento del suelo</strong>: hasta 8× más materia orgánica que
+              los mejores campos agrícolas.
+            </li>
+            <li>
+              Productos de economía circular: ladrillos, tejas, paneles, esteras, suelas
+              y capas base en construcción de carreteras.
+            </li>
+            <li>
+              Cero residuos adicionales: un proceso de <strong>cero emisiones y cero vertidos</strong>
+              en la etapa de transformación.
+            </li>
+          </ul>
+        </div>
+        <div class="accent-box">
+          <h3>Impacto económico y ambiental</h3>
+          <ul>
+            <li>Reduce la dependencia de los vertederos en ≈ <strong>95%</strong>.</li>
+            <li>Genera empleos locales (≈ 10–20 puestos directos por módulo).</li>
+            <li>
+              Apoya la fabricación local de productos y reemplaza áridos importados,
+              reduciendo costos de construcción.
+            </li>
+            <li>
+              Genera créditos de carbono (≈ <strong>68 000 tCO₂e/año</strong> por módulo).
+            </li>
+            <li>
+              La pasteurización elimina olores y patógenos: sin moscas, roedores ni aves carroñeras.
+            </li>
+          </ul>
+          <p class="footer-note">
+            Período de amortización estimado: <strong>payback cercano a 12 meses</strong>
+            en contextos con tarifas y valorización adecuadas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide">
+      <div class="slide-title-small">Modelo institucional</div>
+      <h2>Modelo financiero e institucional</h2>
+      <div class="two-columns">
+        <div>
+          <h3>Marco de asociación público-privada (APP)</h3>
+          <ul>
+            <li>EcoNutec como proveedor industrial y tecnológico.</li>
+            <li>Operador local (ej. PR Green / TCI Green) como socio de implementación.</li>
+            <li>
+              Potencial de financiamiento a través de CDB, BID, fondos climáticos
+              y banca verde internacional.
+            </li>
+            <li>
+              Contratos de servicio o concesión con pago por tonelada tratada
+              y por metas de reducción de vertedero.
+            </li>
+          </ul>
+        </div>
+        <div class="accent-box">
+          <h3>Resultados inmediatos y visibles</h3>
+          <ul>
+            <li>Totalmente compatible con planes existentes de gestión de residuos.</li>
+            <li><strong>Cero vertedero · cero incineración · cero emisiones</strong> en la etapa de transformación.</li>
+            <li>Diseño modular, escalable y reubicable.</li>
+            <li>
+              Apoya el cumplimiento de los ODS 11, 12 y 13,
+              así como los compromisos climáticos de París.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide">
+      <div class="slide-title-small">Ventaja competitiva</div>
+      <h2>Ventajas estratégicas · ¿Por qué elegir esto ahora?</h2>
+      <div class="two-columns">
+        <div>
+          <p>
+            El desperdicio no es solo un problema: es una <strong>oportunidad</strong>.
+            Nuestro sistema lo transforma en valor real y duradero, combinando
+            reducción de vertedero, generación de materias primas locales
+            y créditos de carbono.
+          </p>
+          <ul>
+            <li>
+              Respuesta concreta a emergencias de vertederos e incendios crónicos.
+            </li>
+            <li>
+              Señal política y ambiental clara hacia una ciudad o país “cero vertederos”.
+            </li>
+            <li>
+              Tecnología ya probada en entornos reales, con modularidad y rápida instalación.
+            </li>
+          </ul>
+        </div>
+        <div class="accent-box">
+          <h3>Declaración final</h3>
+          <p>
+            Listos para asociarnos con socios locales para lograr un impacto sostenible.
+            Demos el siguiente paso hacia <strong>cero vertederos</strong>.
+          </p>
+          <p class="tagline">
+            Construyamos juntos un futuro más limpio e inteligente.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide">
+      <div class="slide-title-small logo-mark">EcoNutec cuida la naturaleza</div>
+      <h2>Contacto</h2>
+      <p>
+        Una nueva tecnología termomecánica sin residuos, sin vertederos y sin lixiviados
+        = más salud, más materia prima, más rentabilidad.
+      </p>
+      <div class="contacts">
+        <div class="contact-card">
+          <strong>CEO – Founder</strong>
+          Esteban Luis Daneri<br/>
+          Tel: +54 9 11 3566 8833<br/>
+          Email: edaneri@econutec.com<br/>
+          <span class="footer-note">EcoNutec LLC · Turks &amp; Caicos / Global</span>
+        </div>
+        <div class="contact-card">
+          <strong>Chief Communications Officer</strong>
+          Ximena Daneri<br/>
+          Tel: +1 (649) 343-9596<br/>
+          Email: ximena.daneri@econutec.com<br/>
+          <span class="footer-note">Media, institucional, alianzas</span>
+        </div>
+      </div>
+      <p class="footer-note" style="margin-top:18px;">
+        * EcoNutec se reserva el derecho a efectuar modificaciones sin previo aviso.
+      </p>
+    </section>
+
+    <!-- Navigation arrows -->
+    <div class="nav-arrow left" onclick="plusSlides(-1)">&#10094;</div>
+    <div class="nav-arrow right" onclick="plusSlides(1)">&#10095;</div>
+
+    <!-- Dots -->
+    <div class="dots">
+      <div class="dot active" onclick="currentSlide(1)"></div>
+      <div class="dot" onclick="currentSlide(2)"></div>
+      <div class="dot" onclick="currentSlide(3)"></div>
+      <div class="dot" onclick="currentSlide(4)"></div>
+      <div class="dot" onclick="currentSlide(5)"></div>
+      <div class="dot" onclick="currentSlide(6)"></div>
+      <div class="dot" onclick="currentSlide(7)"></div>
+      <div class="dot" onclick="currentSlide(8)"></div>
+      <div class="dot" onclick="currentSlide(9)"></div>
+    </div>
+  </div>
+
+  <script>
+    let slideIndex = 1;
+
+    function showSlides(n) {
+      const slides = document.querySelectorAll(".slide");
+      const dots = document.querySelectorAll(".dot");
+
+      if (n > slides.length) slideIndex = slides.length;
+      if (n < 1) slideIndex = 1;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === slideIndex - 1);
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === slideIndex - 1);
+      });
+    }
+
+    function plusSlides(n) {
+      slideIndex += n;
+      const slides = document.querySelectorAll(".slide");
+      if (slideIndex > slides.length) slideIndex = slides.length;
+      if (slideIndex < 1) slideIndex = 1;
+      showSlides(slideIndex);
+    }
+
+    function currentSlide(n) {
+      slideIndex = n;
+      showSlides(slideIndex);
+    }
+
+    // Keyboard navigation
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") plusSlides(1);
+      if (e.key === "ArrowLeft") plusSlides(-1);
+    });
+  </script>
+</body>
+</html>
